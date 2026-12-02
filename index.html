@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aura Maria Lounge & Spa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="app-shell">
+
+  <!-- =================================================================== -->
+  <!-- PANTALLA 0: PORTADA DE BIENVENIDA                                   -->
+  <!-- =================================================================== -->
+  <section id="viewBienvenida" class="welcome-screen">
+    <div class="marble-overlay"></div>
+    <div class="welcome-content">
+      <div class="brand-lockup">
+        <div id="brandMonogram" class="monogram">AM</div>
+        <h1 id="brandTitle" class="brand-name">AURA MARIA</h1>
+        <div class="brand-subline">
+          <span class="line-deco"></span>
+          <span id="brandSubtitle" class="brand-subtext">Lounge & Spa</span>
+          <span class="line-deco"></span>
+        </div>
+      </div>
+
+      <div class="welcome-greeting">
+        <h2 id="welcomeHeading">TE DAMOS LA BIENVENIDA</h2>
+        <p id="welcomeTagline">Tu momento de cuidado y belleza</p>
+      </div>
+
+      <div class="menu-buttons-stack">
+        <!-- BOTÓN 1: REGISTRO DE DATOS PERSONALES -->
+        <button type="button" class="luxury-pill-btn" onclick="navegarA('registro')">
+          <span class="pill-medallion">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <circle cx="12" cy="8" r="4"></circle>
+              <path d="M5 20c1.5-4 12.5-4 14 0"></path>
+            </svg>
+          </span>
+          <span class="pill-label-group">
+            <span class="pill-title">REGISTRO DE DATOS</span>
+            <span class="pill-desc">Crea tu perfil y guarda tus preferencias</span>
+          </span>
+          <span class="pill-arrow">›</span>
+        </button>
+
+        <!-- BOTÓN 2: AGENDAMIENTO DE CITAS -->
+        <button type="button" class="luxury-pill-btn featured" onclick="navegarA('agendar')">
+          <span class="pill-medallion">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <rect x="3" y="5" width="18" height="16" rx="3"></rect>
+              <path d="M16 3v4M8 3v4M3 10h18"></path>
+              <circle cx="12" cy="15" r="1.5" fill="currentColor"></circle>
+            </svg>
+          </span>
+          <span class="pill-label-group">
+            <span class="pill-title">AGENDAR CITA</span>
+            <span class="pill-desc">Elige especialista y turno de 1h 30m</span>
+          </span>
+          <span class="pill-arrow">›</span>
+        </button>
+
+        <!-- BOTÓN 3: CONSULTA TU CITA -->
+        <button type="button" class="luxury-pill-btn" onclick="navegarA('consulta')">
+          <span class="pill-medallion">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <circle cx="11" cy="11" r="6.5"></circle>
+              <path d="M16 16l4.5 4.5"></path>
+            </svg>
+          </span>
+          <span class="pill-label-group">
+            <span class="pill-title">CONSULTA TU CITA</span>
+            <span class="pill-desc">Revisa tu fecha, hora y especialista</span>
+          </span>
+          <span class="pill-arrow">›</span>
+        </button>
+
+        <!-- BOTÓN 4: COMBINADO (SERVICIOS, VIP & UBICACIÓN) -->
+        <button type="button" class="luxury-pill-btn" onclick="navegarA('explorar')">
+          <span class="pill-medallion">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M12 3l1.9 4.2L18 9.1l-4.1 1.9L12 15.2l-1.9-4.2L6 9.1l4.1-1.9L12 3z"></path>
+              <path d="M12 21s-5-4.4-5-8.5"></path>
+            </svg>
+          </span>
+          <span class="pill-label-group">
+            <span id="btnTresTitulo" class="pill-title">SERVICIOS, VIP & UBICACIÓN</span>
+            <span id="btnTresSubtitulo" class="pill-desc">Precios, promociones y cómo llegar</span>
+          </span>
+          <span class="pill-arrow">›</span>
+        </button>
+      </div>
+
+      <footer class="welcome-footer">
+        <button type="button" class="staff-link" onclick="navegarA('interno')">
+          Acceso Equipo & Administración
+        </button>
+      </footer>
+    </div>
+  </section>
+
+  <!-- =================================================================== -->
+  <!-- SECCIÓN 1: REGISTRO DE DATOS PERSONALES                             -->
+  <!-- =================================================================== -->
+  <section id="viewRegistro" class="sub-view hidden">
+    <div class="sub-topbar">
+      <button type="button" class="btn-back" onclick="navegarA('bienvenida')">← Inicio</button>
+      <span class="topbar-brand">Registro de Clienta</span>
+      <button type="button" class="btn-mini-action" onclick="navegarA('agendar')">Agendar →</button>
+    </div>
+
+    <header class="sub-hero">
+      <div class="hero-badge">Perfil Personal</div>
+      <h2>Tus Datos</h2>
+      <p>Guarda tu información para agendar más rápido y acceder a beneficios VIP</p>
+    </header>
+
+    <div class="content-body">
+      <form id="formRegistroClienta">
+        <div class="field-group">
+          <label for="regNombre">Nombre completo *</label>
+          <input type="text" id="regNombre" required placeholder="Ej: Valentina Gómez">
+        </div>
+
+        <div class="two-cols">
+          <div class="field-group">
+            <label for="regWhatsapp">WhatsApp *</label>
+            <input type="tel" id="regWhatsapp" required placeholder="Ej: 310 456 7890">
+          </div>
+          <div class="field-group">
+            <label for="regCumple">Fecha o mes de cumpleaños</label>
+            <input type="text" id="regCumple" placeholder="Ej: 15 de Diciembre">
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="regManicPreferida">Especialista preferida</label>
+          <select id="regManicPreferida">
+            <option value="CUALQUIERA">Sin preferencia particular</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label for="regEstilo">Estilo o tonos favoritos</label>
+          <input type="text" id="regEstilo" placeholder="Ej: Tonos nude, francesa, almendradas">
+        </div>
+
+        <button type="submit" class="btn-boutique">Guardar Mis Datos</button>
+      </form>
+
+      <div id="registroConfirmBox" class="ticket-vip hidden" style="margin-top:16px;">
+        <div class="check-circle">✓</div>
+        <h3 style="font-family:'Cormorant Garamond',serif; font-size:1.6rem; color:var(--rose-deep);">¡Listo! Datos Guardados</h3>
+        <p id="registroResumenTxt" class="helper-txt" style="margin:8px 0 14px 0;"></p>
+        <button type="button" class="btn-boutique" onclick="navegarA('agendar')">Ir a Agendar Cita</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================================================================== -->
+  <!-- SECCIÓN 2: AGENDAMIENTO DE CITAS                                    -->
+  <!-- =================================================================== -->
+  <section id="viewAgendar" class="sub-view hidden">
+    <div class="sub-topbar">
+      <button type="button" class="btn-back" onclick="navegarA('bienvenida')">← Inicio</button>
+      <span class="topbar-brand">Agendar Cita</span>
+      <button type="button" class="btn-mini-action" onclick="navegarA('registro')">Mis Datos</button>
+    </div>
+
+    <header class="sub-hero">
+      <div class="hero-badge">Turnos de 1h 30m</div>
+      <h2>Reserva tu Espacio</h2>
+      <p>Selecciona especialista, servicio y horario disponible</p>
+    </header>
+
+    <div id="stepsIndicator" class="steps-bar">
+      <div class="step-item active" id="st1"><span class="step-dot">1</span> Especialista</div>
+      <div class="step-item" id="st2"><span class="step-dot">2</span> Servicio</div>
+      <div class="step-item" id="st3"><span class="step-dot">3</span> Turno</div>
+      <div class="step-item" id="st4"><span class="step-dot">4</span> Datos</div>
+    </div>
+
+    <div id="bookingFormWrapper" class="content-body">
+      <form id="salonBookingForm">
+        <div class="section-heading">
+          <span>Paso 1 · Especialista</span>
+          <span class="sub">Preferida o disponible</span>
+        </div>
+        <div id="manicuristasGrid" class="manicuristas-grid"></div>
+        <input type="hidden" id="selectedManicurista" value="CUALQUIERA">
+
+        <div class="section-heading">
+          <span>Paso 2 · Servicio y Fecha</span>
+          <span class="sub">Mañana y tarde</span>
+        </div>
+        <div class="two-cols">
+          <div class="field-group">
+            <label for="selectServicio">Servicio deseado *</label>
+            <select id="selectServicio" required onchange="actualizarProgreso()">
+              <option value="">-- Elige tu servicio --</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="inputFecha">Fecha de tu cita *</label>
+            <input type="date" id="inputFecha" required onchange="cargarTurnos()">
+          </div>
+        </div>
+
+        <div class="section-heading">
+          <span>Paso 3 · Horarios Disponibles</span>
+          <span class="sub" id="lblDisponibilidadResumen"></span>
+        </div>
+        <div id="turnosContainer"></div>
+        <input type="hidden" id="selectedTurno" required>
+
+        <div class="section-heading">
+          <span>Paso 4 · Tus Datos</span>
+          <span class="sub">Confirmación rápida</span>
+        </div>
+        <div class="two-cols">
+          <div class="field-group">
+            <label for="inputNombre">Nombre completo *</label>
+            <input type="text" id="inputNombre" required placeholder="Ej: Valentina Gómez">
+          </div>
+          <div class="field-group">
+            <label for="inputWhatsapp">WhatsApp *</label>
+            <input type="tel" id="inputWhatsapp" required placeholder="Ej: 310 456 7890">
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="inputNota">Nota o detalle especial (opcional)</label>
+          <input type="text" id="inputNota" placeholder="Ej: Retiro previo / Diseño deseado">
+        </div>
+
+        <button type="submit" id="btnSubmitReserva" class="btn-boutique">Confirmar Mi Cita</button>
+      </form>
+    </div>
+
+    <div id="bookingSuccessWrapper" class="content-body hidden">
+      <div class="ticket-vip">
+        <div class="check-circle">✓</div>
+        <h2>¡Tu cita está reservada!</h2>
+        <p class="helper-txt" style="margin-top:4px;">Te esperamos con todo listo.</p>
+        <div id="ticketDetails" class="ticket-rows"></div>
+      </div>
+      <div class="two-cols">
+        <button type="button" class="btn-boutique btn-outline" onclick="navegarA('bienvenida')">Inicio</button>
+        <button type="button" class="btn-boutique" onclick="resetBooking()">Agendar Otra</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================================================================== -->
+  <!-- SECCIÓN 3: CONSULTA TU CITA (CLIENTAS)                              -->
+  <!-- =================================================================== -->
+  <section id="viewConsulta" class="sub-view hidden">
+    <div class="sub-topbar">
+      <button type="button" class="btn-back" onclick="navegarA('bienvenida')">← Inicio</button>
+      <span class="topbar-brand">Consulta tu Cita</span>
+      <button type="button" class="btn-mini-action" onclick="navegarA('agendar')">Agendar →</button>
+    </div>
+
+    <header class="sub-hero">
+      <div class="hero-badge">Verificación Rápida</div>
+      <h2>Revisa tu Reserva</h2>
+      <p>Ingresa tu número de WhatsApp o el código de tu cita (ej. CIT-1234)</p>
+    </header>
+
+    <div class="content-body">
+      <form id="formConsultaCita" onsubmit="buscarCitaCliente(event)">
+        <div class="field-group">
+          <label for="inputConsultaDato">WhatsApp o Código de Cita *</label>
+          <input type="text" id="inputConsultaDato" required placeholder="Ej: 310 456 7890 o CIT-PRUEBA-01">
+        </div>
+        <button type="submit" class="btn-boutique">Buscar Mi Cita</button>
+      </form>
+
+      <div id="resultadoConsultaCita" style="margin-top:16px;"></div>
+    </div>
+  </section>
+
+  <!-- =================================================================== -->
+  <!-- SECCIÓN 4 COMBINADA: SERVICIOS, PROMOS & FIDELIDAD VIP, UBICACIÓN  -->
+  <!-- =================================================================== -->
+  <section id="viewExplorar" class="sub-view hidden">
+    <div class="sub-topbar">
+      <button type="button" class="btn-back" onclick="navegarA('bienvenida')">← Inicio</button>
+      <span class="topbar-brand">Explorar el Salón</span>
+      <button type="button" class="btn-mini-action" onclick="navegarA('agendar')">Agendar →</button>
+    </div>
+
+    <header class="sub-hero">
+      <div class="hero-badge">Experiencia Completa</div>
+      <h2>Servicios, VIP & Ubicación</h2>
+      <p>Descubre nuestros servicios, beneficios exclusivos y cómo llegar</p>
+    </header>
+
+    <div class="inner-tabs">
+      <button type="button" id="subtabServicios" class="inner-tab active" onclick="switchExplorarTab('servicios')">
+        💅 Servicios
+      </button>
+      <button type="button" id="subtabVip" class="inner-tab" onclick="switchExplorarTab('vip')">
+        💎 Promos & VIP
+      </button>
+      <button type="button" id="subtabUbicacion" class="inner-tab" onclick="switchExplorarTab('ubicacion')">
+        📍 Ubicación
+      </button>
+    </div>
+
+    <div class="content-body">
+      <div id="panelTabServicios">
+        <div id="catalogoCardsContainer" class="catalogo-list"></div>
+      </div>
+
+      <div id="panelTabVip" class="hidden">
+        <div class="vip-highlight-card">
+          <span class="vip-tag">Club de Fidelidad</span>
+          <h3 id="vipPremioTitulo">Beneficio por Visitas</h3>
+          <p id="vipPremioDetalle"></p>
+          <p id="vipCumpleDetalle" class="vip-cumple"></p>
+        </div>
+        <div id="promosCardsContainer" class="catalogo-list" style="margin-top:12px;"></div>
+      </div>
+
+      <div id="panelTabUbicacion" class="hidden">
+        <div class="location-card">
+          <p><strong>📍 Dirección:</strong> <span id="lblDireccion"></span></p>
+          <p><strong>🏙️ Ciudad:</strong> <span id="lblCiudad"></span></p>
+          <p><strong>🕒 Horario:</strong> <span id="lblHorario"></span></p>
+          <div class="two-cols" style="margin-top:16px;">
+            <a id="btnGoogleMaps" href="#" target="_blank" class="btn-boutique btn-outline" style="text-align:center; text-decoration:none; margin-top:0;">
+              Cómo Llegar (Mapa)
+            </a>
+            <a id="btnWhatsappSalon" href="#" target="_blank" class="btn-boutique" style="text-align:center; text-decoration:none; margin-top:0;">
+              Escribir por WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================================================================== -->
+  <!-- SECCIÓN 5: PANEL INTERNO (EQUIPO Y ADMINISTRACIÓN)                  -->
+  <!-- =================================================================== -->
+  <section id="viewInterno" class="sub-view hidden">
+    <div class="sub-topbar">
+      <button type="button" class="btn-back" onclick="navegarA('bienvenida')">← Inicio</button>
+      <span class="topbar-brand">Gestión Interna</span>
+      <span></span>
+    </div>
+
+    <header class="sub-hero hero-admin">
+      <div class="hero-badge">Acceso Restringido</div>
+      <h2>Panel Equipo & Admin</h2>
+      <p>Control de agenda diaria y resumen del día</p>
+    </header>
+
+    <div id="loginPinWrapper" class="content-body">
+      <div class="pin-card">
+        <h3>Ingresa tu PIN</h3>
+        <p>Admin: <code>1234</code> · Manicuristas: <code>1111</code> a <code>4444</code></p>
+        <input type="password" id="inputPin" class="pin-input" maxlength="6" placeholder="••••">
+        <button type="button" class="btn-boutique btn-plum" onclick="loginInterno()">Ingresar</button>
+      </div>
+    </div>
+
+    <div id="dashboardWrapper" class="content-body hidden">
+      <div class="admin-toolbar">
+        <div>
+          <strong id="lblUserName" style="font-size:1.05rem;">Hola</strong>
+          <span id="lblUserRole" class="role-pill">Rol</span>
+        </div>
+        <div style="display:flex; gap:8px; align-items:center;">
+          <input type="date" id="inputFechaAdmin" onchange="cargarDatosAdmin()" style="padding:7px 10px; font-size:0.84rem; width:auto;">
+          <button type="button" class="btn-logout" onclick="logoutInterno()">Salir</button>
+        </div>
+      </div>
+
+      <!-- RESUMEN SENCILLO DEL DÍA PARA MANICURISTAS -->
+      <div id="manicuristaDiaBlock" class="hidden" style="margin-bottom:16px;">
+        <div class="section-heading">
+          <span>✨ Mi Resumen del Día</span>
+          <span class="sub" id="lblFechaResumenManic"></span>
+        </div>
+        <div class="two-cols">
+          <div class="kpi-box">
+            <span>SERVICIOS COMPLETADOS HOY</span>
+            <strong id="kpiManicCantHoy">0</strong>
+          </div>
+          <div class="kpi-box">
+            <span>TOTAL DEL DÍA</span>
+            <strong id="kpiManicTotalHoy">$0</strong>
+          </div>
+        </div>
+        <div id="listaCompletadosManicHoy" style="margin-top:8px;"></div>
+      </div>
+
+      <!-- BLOQUE EXCLUSIVO DE ADMINISTRACIÓN (OPERACIÓN DIARIA) -->
+      <div id="adminOnlyBlock" class="hidden">
+        <div class="kpi-grid">
+          <div class="kpi-box"><span>CITAS HOY</span><strong id="kpiCitasHoy">0</strong></div>
+          <div class="kpi-box"><span>COMPLETADAS HOY</span><strong id="kpiCompletadasHoy">0</strong></div>
+          <div class="kpi-box"><span>CLIENTAS REGISTRADAS</span><strong id="kpiClientas">0</strong></div>
+          <div class="kpi-box"><span>RECURRENTES</span><strong id="kpiRecurrentes">0</strong></div>
+        </div>
+
+        <details class="block-panel">
+          <summary>⛔ Bloquear Turno o Descanso</summary>
+          <div class="two-cols" style="margin-top:12px;">
+            <div class="field-group">
+              <label>Especialista</label>
+              <select id="selectBloqManic"></select>
+            </div>
+            <div class="field-group">
+              <label>Turno a bloquear</label>
+              <select id="selectBloqTurno">
+                <option value="TODOS">Todo el día</option>
+                <option value="08:00 - 09:30">08:00 - 09:30</option>
+                <option value="09:30 - 11:00">09:30 - 11:00</option>
+                <option value="14:00 - 15:30">14:00 - 15:30</option>
+                <option value="15:30 - 17:00">15:30 - 17:00</option>
+              </select>
+            </div>
+          </div>
+          <div class="two-cols">
+            <div class="field-group">
+              <label>Motivo</label>
+              <input type="text" id="inputBloqMotivo" placeholder="Ej: Descanso / Capacitación">
+            </div>
+            <div class="field-group" style="display:flex; align-items:flex-end;">
+              <button type="button" class="btn-boutique btn-plum" style="margin-top:0; padding:11px;" onclick="aplicarBloqueoAdmin()">
+                Guardar Bloqueo
+              </button>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <div class="section-heading">
+        <span id="lblTituloAgenda">Agenda del Día</span>
+        <span class="sub">Control de asistencia y WhatsApp</span>
+      </div>
+      <div id="listaCitasAdmin"></div>
+
+      <div id="fidelidadAdminWrapper" class="hidden" style="margin-top:22px;">
+        <div class="section-heading">
+          <span>💎 Base de Clientas</span>
+          <span class="sub">Registros y visitas</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Clienta</th>
+                <th>WhatsApp</th>
+                <th>Visitas</th>
+                <th>Última Cita</th>
+                <th>Preferida</th>
+                <th>Nota / Cumpleaños</th>
+              </tr>
+            </thead>
+            <tbody id="tbodyFidelidad"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
