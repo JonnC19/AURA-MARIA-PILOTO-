@@ -1,105 +1,196 @@
 /**
- * ============================================================================
- * CONFIG.JS — EDICIÓN RÁPIDA POR EMPRESA
- * Cambia aquí lo que varía de un salón a otro. No necesitas tocar app.js.
- * ============================================================================
+ * CONFIG.JS - Datos del salón piloto estructurados con salon_id
+ * Listo para operar localmente/Apps Script hoy y migrar a Supabase mañana.
  */
+const SALON_CONFIG = {
+  salon_id: "aura-maria",
+  nombre: "Aura María Estudio",
+  slogan: "Tu espacio de calma, detalle y cariño",
+  hero_titulo: "Consiente tus manos en un espacio creado para ti",
+  mensaje_bienvenida:
+    "Cada cita es un momento especial para cuidarte con paciencia, dedicación y detalles que te hagan sonreír.",
+  mensaje_puntualidad:
+    "Por favor llega 10 minutos antes de tu cita para atenderte con toda la calma que mereces y cuidar el tiempo de las siguientes clientas.",
+  direccion: "Calle Principal # 14-25, Local 2",
+  referencia_ubicacion: "A media cuadra del parque central, frente a la panadería.",
+  maps_url: "https://maps.google.com/?q=Arauca,+Colombia",
+  whatsapp: "573000000000",
 
-const EDITAR_RAPIDO = {
-  monograma: "AM",
-  nombreNegocio: "AURA MARIA",
-  subtitulo: "Lounge & Spa",
-  bienvenidaTitulo: "TE DAMOS LA BIENVENIDA",
-  bienvenidaFrase: "Tu momento de cuidado y belleza",
-  moneda: "COP",
+  // Pega aquí tu URL de Apps Script cuando la conectes (si queda vacía, funciona en modo demo local)
+  apps_script_url: "",
 
-  // Ruta de la imagen de fondo para la pantalla de bienvenida
-  imagenFondoBienvenida: "assets/portada-inicio.jpg",
+  // Días cerrados por semana (0 = Domingo, 1 = Lunes ... 6 = Sábado)
+  dias_cerrados: [0],
 
-  // Texto del 3er botón combinado
-  botonTresTitulo: "SERVICIOS, VIP & UBICACIÓN",
-  botonTresSubtitulo: "Precios, promociones y cómo llegar",
-
-  // Ubicación y contacto directo
-  ubicacion: {
-    direccion: "Calle 20 # 18 - 45, Local 2 · Centro",
-    ciudad: "Arauca, Colombia",
-    horarioTexto: "Lunes a Sábado · 8:00 AM - 12:00 PM y 2:00 PM - 6:00 PM",
-    whatsappSalon: "573104567890",
-    mensajeWhatsapp: "Hola, quisiera recibir información sobre sus servicios y citas.",
-    linkMaps: "https://maps.google.com"
+  // Horarios base del salón separados por jornada
+  horarios_base: {
+    manana: ["08:00", "09:30", "11:00"],
+    tarde: ["14:00", "15:30", "17:00"]
   },
 
-  // Promociones y reglas de fidelidad VIP
-  fidelidad: {
-    visitasParaPremio: 5,
-    premioTexto: "Diseño o decorado especial de cortesía en tu 5.ª visita",
-    beneficioCumple: "Atención especial en tu mes de cumpleaños presentando tu registro"
-  },
-
-  promociones: [
+  // PUNTOS 1 Y 3: Catálogo de servicios con fotos bajo demanda
+  servicios: [
     {
-      badge: "Combo del Mes",
-      titulo: "Manicure Semipermanente + Pedicure Spa",
-      detalle: "Ideal para renovar manos y pies en una sola sesión con cuidado completo.",
-      etiquetaPrecio: "Paquete Especial"
+      servicio_id: "srv-semi",
+      salon_id: "aura-maria",
+      categoria: "Semipermanente",
+      nombre: "Manicure Semipermanente",
+      descripcion: "Limpieza profunda de cutícula, hidratación suave y esmaltado de alto brillo y duración.",
+      precio: 45000,
+      duracion_min: 60,
+      foto_principal: "assets/servicios/semipermanente-1.jpg",
+      galeria_fotos: [
+        "assets/servicios/semipermanente-1.jpg",
+        "assets/servicios/semipermanente-2.jpg",
+        "assets/servicios/semipermanente-3.jpg"
+      ],
+      activo: true
     },
     {
-      badge: "Clientas Frecuentes",
-      titulo: "Retoque Programado",
-      detalle: "Agenda tu retoque a tiempo para mantener el brillo y la estructura intactos.",
-      etiquetaPrecio: "Prioridad en Agenda"
-    }
-  ],
-
-  // Conexión futura / piloto (pendiente de decisión obligatoria sobre almacenamiento en la nube)
-  backend: {
-    salonId: "aura-maria-01",
-    apiUrl: "https://script.google.com/macros/s/AKfycbwrPCzoCIpHuKJGLo9dWRnZMk0cGg4aXXxkb3OBMRR0aOkKd_WdabIuhH7mSo2NNui7sQ/exec"
-  }
-};
-
-const SALON_CONFIG = {
-  ...EDITAR_RAPIDO,
-
-  duracionTurnoMin: 90,
-  franjas: [
-    { nombre: "Mañana (8:00 AM - 12:00 PM)", icono: "☀️", inicioMin: 8 * 60, finMin: 12 * 60 },
-    { nombre: "Tarde (2:00 PM - 6:00 PM)", icono: "🌙", inicioMin: 14 * 60, finMin: 18 * 60 }
-  ],
-
-  // Equipo de prueba (Admin PIN: 1234 | Manicuristas: 1111, 2222, 3333, 4444)
-  equipo: [
-    { id: "USR-00", nombre: "Administración", rol: "Admin", pin: "1234", especialidad: "Gestión del Salón", activo: true },
-    { id: "USR-01", nombre: "Camila", rol: "Manicurista", pin: "1111", especialidad: "Acrílicas y Esculpidas", activo: true },
-    { id: "USR-02", nombre: "Valeria", rol: "Manicurista", pin: "2222", especialidad: "Nail Art y Mano Alzada", activo: true },
-    { id: "USR-03", nombre: "Sofía", rol: "Manicurista", pin: "3333", especialidad: "Semipermanente y Capping", activo: true },
-    { id: "USR-04", nombre: "Daniela", rol: "Manicurista", pin: "4444", especialidad: "Soft Gel y Pedicure Spa", activo: true }
-  ],
-
-  servicios: [
-    { codigo: "SRV-01", nombre: "Esmaltado Semipermanente", descripcion: "Preparación delicada de cutícula y esmaltado de larga duración.", precio: 35000, activo: true },
-    { codigo: "SRV-02", nombre: "Uñas Acrílicas Esculpidas", descripcion: "Estructura estilizada en molde con acabado elegante y brillante.", precio: 75000, activo: true },
-    { codigo: "SRV-03", nombre: "Retoque Acrílicas", descripcion: "Mantenimiento de crecimiento, balance y renovación de color.", precio: 50000, activo: true },
-    { codigo: "SRV-04", nombre: "Soft Gel / Press-On", descripcion: "Ligereza y naturalidad con excelente fijación y estética limpia.", precio: 60000, activo: true },
-    { codigo: "SRV-05", nombre: "Capping / Baño de Acrílico", descripcion: "Capa protectora sobre tu uña natural para mayor resistencia.", precio: 45000, activo: true },
-    { codigo: "SRV-06", nombre: "Pedicure Spa + Semipermanente", descripcion: "Exfoliación suave, hidratación profunda y esmaltado duradero.", precio: 55000, activo: true }
-  ],
-
-  citasIniciales: [
+      servicio_id: "srv-acrilicas",
+      salon_id: "aura-maria",
+      categoria: "Esculpidas",
+      nombre: "Uñas Acrílicas Esculpidas",
+      descripcion: "Extensión personalizada en largo y punta a tu gusto con acabado natural y resistente.",
+      precio: 95000,
+      duracion_min: 120,
+      foto_principal: "assets/servicios/acrilicas-1.jpg",
+      galeria_fotos: [
+        "assets/servicios/acrilicas-1.jpg",
+        "assets/servicios/acrilicas-2.jpg",
+        "assets/servicios/acrilicas-3.jpg"
+      ],
+      activo: true
+    },
     {
-      idCita: "CIT-PRUEBA-01",
-      fecha: "",
-      turno: "08:00 - 09:30",
-      manicurista: "Camila",
-      clienta: "Valentina Gómez",
-      whatsapp: "310 456 7890",
-      servicio: "Uñas Acrílicas Esculpidas",
-      precio: 75000,
-      estado: "Confirmada",
-      nota: "Tonos nude"
+      servicio_id: "srv-softgel",
+      salon_id: "aura-maria",
+      categoria: "Soft Gel & Capping",
+      nombre: "Sistema Soft Gel",
+      descripcion: "Extensiones ligeras, flexibles y cómodas con acabado limpio y elegante.",
+      precio: 80000,
+      duracion_min: 90,
+      foto_principal: "assets/servicios/softgel-1.jpg",
+      galeria_fotos: [
+        "assets/servicios/softgel-1.jpg",
+        "assets/servicios/softgel-2.jpg"
+      ],
+      activo: true
+    },
+    {
+      servicio_id: "srv-kapping",
+      salon_id: "aura-maria",
+      categoria: "Soft Gel & Capping",
+      nombre: "Baño de Acrílico / Kapping",
+      descripcion: "Capa protectora sobre tu uña natural para evitar quiebres y ayudarlas a crecer sanas.",
+      precio: 65000,
+      duracion_min: 75,
+      foto_principal: "assets/servicios/kapping-1.jpg",
+      galeria_fotos: [
+        "assets/servicios/kapping-1.jpg",
+        "assets/servicios/kapping-2.jpg"
+      ],
+      activo: true
+    },
+    {
+      servicio_id: "srv-pedicure",
+      salon_id: "aura-maria",
+      categoria: "Pedicure Spa",
+      nombre: "Pedicure Spa & Semipermanente",
+      descripcion: "Exfoliación relajante, cuidado completo de uñas y esmaltado impecable.",
+      precio: 55000,
+      duracion_min: 75,
+      foto_principal: "assets/servicios/pedicure-1.jpg",
+      galeria_fotos: [
+        "assets/servicios/pedicure-1.jpg",
+        "assets/servicios/pedicure-2.jpg"
+      ],
+      activo: true
+    },
+    {
+      servicio_id: "srv-retiro",
+      salon_id: "aura-maria",
+      categoria: "Adicionales",
+      nombre: "Retiro Seguro + Hidratación",
+      descripcion: "Retiro cuidadoso sin maltratar tu placa natural, con aceite nutritivo de cutícula.",
+      precio: 20000,
+      duracion_min: 30,
+      foto_principal: "assets/servicios/retiro-1.jpg",
+      galeria_fotos: [
+        "assets/servicios/retiro-1.jpg"
+      ],
+      activo: true
     }
   ],
 
-  bloqueosIniciales: []
+  // PUNTO 2: Equipo de manicuristas con bio y trabajos
+  manicuristas: [
+    {
+      manicurista_id: "mani-1",
+      salon_id: "aura-maria",
+      nombre: "Valentina Gómez",
+      especialidad: "Acrílicas y Diseño Mano Alzada",
+      bio_corta: "Apasionada por los detalles delicados y las estructuras limpias. Te atiende con paciencia para lograr justo el diseño que sueñas.",
+      foto_perfil: "assets/equipo/valentina-perfil.jpg",
+      trabajos_fotos: [
+        "assets/equipo/valentina-1.jpg",
+        "assets/equipo/valentina-2.jpg",
+        "assets/equipo/valentina-3.jpg"
+      ],
+      activo: true
+    },
+    {
+      manicurista_id: "mani-2",
+      salon_id: "aura-maria",
+      nombre: "Camila Torres",
+      especialidad: "Semipermanente, Soft Gel y Kapping",
+      bio_corta: "Especialista en cuidado de uña natural y acabados minimalistas elegantes. Su prioridad es que te sientas consentida.",
+      foto_perfil: "assets/equipo/camila-perfil.jpg",
+      trabajos_fotos: [
+        "assets/equipo/camila-1.jpg",
+        "assets/equipo/camila-2.jpg",
+        "assets/equipo/camila-3.jpg"
+      ],
+      activo: true
+    },
+    {
+      manicurista_id: "mani-3",
+      salon_id: "aura-maria",
+      nombre: "Sofía Herrera",
+      especialidad: "Pedicure Spa y Esmaltado Clásico",
+      bio_corta: "Brinda una atención cálida y relajante de principio a fin, cuidando cada detalle de tus manos y pies.",
+      foto_perfil: "assets/equipo/sofia-perfil.jpg",
+      trabajos_fotos: [
+        "assets/equipo/sofia-1.jpg",
+        "assets/equipo/sofia-2.jpg"
+      ],
+      activo: true
+    }
+  ],
+
+  // PUNTO 9: Reseñas iniciales aprobadas (las nuevas entran como "pendiente")
+  resenas_iniciales: [
+    {
+      resena_id: "rev-1",
+      salon_id: "aura-maria",
+      manicurista_id: "mani-1",
+      servicio_id: "srv-acrilicas",
+      autor: "Mariana P.",
+      estrellas: 5,
+      comentario: "Valentina tiene unas manos increíbles, súper paciente y delicada. Mis acrílicas quedaron hermosas.",
+      estado: "aprobada",
+      fecha: "2026-11-28"
+    },
+    {
+      resena_id: "rev-2",
+      salon_id: "aura-maria",
+      manicurista_id: "mani-2",
+      servicio_id: "srv-semi",
+      autor: "Daniela R.",
+      estrellas: 5,
+      comentario: "El trato es muy especial, te hacen sentir como en casa y el semipermanente me dura intacto.",
+      estado: "aprobada",
+      fecha: "2026-11-30"
+    }
+  ]
 };
