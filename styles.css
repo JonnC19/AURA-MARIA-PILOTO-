@@ -488,7 +488,7 @@ body {
   cursor: pointer;
 }
 
-/* CALENDARIO MENSUAL COMPLETO (PUNTO 6) */
+/* CALENDARIO MENSUAL COMPLETO */
 .calendar-wrapper {
   border: 1px solid var(--border);
   border-radius: 14px;
@@ -592,7 +592,7 @@ body {
 .dot-selected { background: var(--primary); }
 .dot-off { background: #dcd3d7; }
 
-/* HORARIOS POR JORNADA (PUNTO 5) */
+/* HORARIOS POR JORNADA */
 .jornada-block {
   background: #fffafc;
   border: 1px solid var(--border);
@@ -744,7 +744,7 @@ input:focus, select:focus, textarea:focus {
   gap: 10px;
 }
 
-/* RESEÑAS (PUNTO 9) */
+/* RESEÑAS */
 .two-col-layout {
   display: grid;
   grid-template-columns: 1.1fr 0.9fr;
@@ -804,7 +804,7 @@ input:focus, select:focus, textarea:focus {
   margin-bottom: 10px;
 }
 
-/* MODALES (PUNTOS 1 Y 2) */
+/* MODALES */
 .modal-backdrop {
   position: fixed;
   inset: 0;
@@ -888,4 +888,118 @@ input:focus, select:focus, textarea:focus {
   border-radius: 999px;
   font-size: 0.82rem;
   font-weight: 700;
+}
+
+/* PIE DE PÁGINA DISCRETO Y PANEL INTERNO */
+.footer-discreto {
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+  padding: 14px 0;
+  margin-top: 32px;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.footer-staff-link {
+  background: none;
+  border: none;
+  color: #9b8890;
+  font-size: 0.78rem;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.footer-staff-link:hover {
+  color: var(--primary-dark);
+  text-decoration: underline;
+}
+
+.error-inline {
+  color: #b8294a;
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.panel-bar {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 20px;
+}
+
+.panel-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.panel-filters input,
+.panel-filters select {
+  width: auto;
+  min-width: 150px;
+  padding: 8px 10px;
+  font-size: 0.86rem;
+}
+
+.admin-row-card {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px;
+  margin-bottom: 10px;
+  background: #fffdfd;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+.status-confirmada { background: #e8f4fd; color: #1565c0; }
+.status-completada { background: #e6f6ee; color: #1e7e4e; }
+.status-cancelada { background: #fdecec; color: #b71c1c; }
+.status-pendiente { background: #fff8e7; color: #8a6100; }
+.status-aprobada { background: #e6f6ee; color: #1e7e4e; }
+.status-rechazada { background: #f2eef0; color: #6e5d64; }
+
+.action-mini-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.btn-mini {
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: #fff;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-mini.approve {
+  background: #e6f6ee;
+  border-color: #248a5b;
+  color: #1e7e4e;
+}
+
+.btn-mini.reject {
+  background: #fdecec;
+  border-color: #c94a4a;
+  color: #a32626;
 }

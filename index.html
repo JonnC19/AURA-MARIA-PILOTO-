@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Aura María Estudio | Manicure & Cuidado con Amor</title>
+  <title>Aura María Estudio | Manicure &amp; Cuidado con Amor</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -47,7 +47,7 @@
       <!-- ACCESOS RÁPIDOS -->
       <div class="grid-3 mt-24">
         <article class="info-card" onclick="navegarA('servicios')">
-          <h3>💅 Catálogo & Galería</h3>
+          <h3>💅 Catálogo &amp; Galería</h3>
           <p>Explora nuestros servicios y mira fotos reales de cada acabado antes de elegir.</p>
         </article>
         <article class="info-card" onclick="navegarA('equipo')">
@@ -60,7 +60,7 @@
         </article>
       </div>
 
-      <!-- UBICACIÓN Y CÓMO LLEGAR (PUNTO 8) -->
+      <!-- UBICACIÓN Y CÓMO LLEGAR -->
       <div class="location-card mt-24">
         <div>
           <span class="pill-tag">📍 ¿Cómo llegar?</span>
@@ -79,7 +79,7 @@
       </div>
     </section>
 
-    <!-- VISTA 2: SERVICIOS (PUNTOS 1 Y 3) -->
+    <!-- VISTA 2: SERVICIOS -->
     <section id="viewServicios" class="vista oculto">
       <div class="section-header">
         <h2>Nuestros Servicios</h2>
@@ -89,7 +89,7 @@
       <div id="listaServiciosGrid" class="cards-grid"></div>
     </section>
 
-    <!-- VISTA 3: EQUIPO DE MANICURISTAS (PUNTO 2) -->
+    <!-- VISTA 3: EQUIPO DE MANICURISTAS -->
     <section id="viewEquipo" class="vista oculto">
       <div class="section-header">
         <h2>Nuestras Especialistas</h2>
@@ -98,14 +98,13 @@
       <div id="listaEquipoGrid" class="cards-grid"></div>
     </section>
 
-    <!-- VISTA 4: AGENDAMIENTO SECUENCIAL EN 3 PASOS (PUNTOS 5, 6, 7 Y 8) -->
+    <!-- VISTA 4: AGENDAMIENTO SECUENCIAL EN 3 PASOS -->
     <section id="viewAgenda" class="vista oculto">
       <div class="section-header">
         <h2>Agenda tu Momento Especial</h2>
         <p>Sigue los 3 pasos para reservar tu cita de forma rápida y sencilla.</p>
       </div>
 
-      <!-- INDICADOR DE PROGRESO -->
       <div class="stepper">
         <div id="stepBadge1" class="step-pill active">1. Servicio y Especialista</div>
         <div id="stepBadge2" class="step-pill">2. Fecha y Horario</div>
@@ -117,7 +116,7 @@
         <h3>Paso 1: Elige tu servicio y especialista</h3>
         <p class="step-hint">Selecciona primero qué deseas hacerte y quién quieres que te atienda.</p>
 
-        <label class="field-label" for="selectServicioAgenda">Servicio deseado *</label>
+        <label class="field-label">Servicio deseado *</label>
         <div id="agendaServiciosSelector" class="mini-select-grid"></div>
 
         <label class="field-label mt-20">Elige tu manicurista *</label>
@@ -125,7 +124,7 @@
         <div id="agendaEquipoSelector" class="mini-select-grid"></div>
       </div>
 
-      <!-- PASO 2: CALENDARIO COMPLETO Y HORARIOS (MAÑANA / TARDE) -->
+      <!-- PASO 2: CALENDARIO COMPLETO Y HORARIOS -->
       <div id="paso2Container" class="step-card oculto mt-20">
         <div class="step-top-row">
           <div>
@@ -135,7 +134,6 @@
           <button type="button" class="btn-link" onclick="irAPaso(1)">← Cambiar servicio o especialista</button>
         </div>
 
-        <!-- CALENDARIO MENSUAL COMPLETO -->
         <div class="calendar-wrapper">
           <div class="calendar-header">
             <button type="button" class="cal-nav-btn" onclick="cambiarMesCalendario(-1)">‹ Anterior</button>
@@ -153,7 +151,6 @@
           </div>
         </div>
 
-        <!-- HORARIOS AGRUPADOS POR JORNADA -->
         <div id="horariosWrapper" class="horarios-box oculto mt-20">
           <h4 id="tituloFechaSeleccionada">Horarios disponibles</h4>
 
@@ -179,7 +176,6 @@
           <button type="button" class="btn-link" onclick="irAPaso(2)">← Cambiar fecha u hora</button>
         </div>
 
-        <!-- RESUMEN EDITABLE -->
         <div class="summary-box">
           <div class="summary-row">
             <span>Servicio:</span>
@@ -223,7 +219,7 @@
         </form>
       </div>
 
-      <!-- PANTALLA FINAL DE CONFIRMACIÓN (PUNTOS 7 Y 8) -->
+      <!-- PANTALLA FINAL DE CONFIRMACIÓN -->
       <div id="confirmacionExitosaBox" class="confirm-success-card oculto">
         <div class="success-icon">💖</div>
         <h3>¡Tu cita quedó agendada con mucho cariño!</h3>
@@ -231,7 +227,6 @@
 
         <div id="confirmacionDetalleFinal" class="summary-box mt-16"></div>
 
-        <!-- RECORDATORIO DE PUNTUALIDAD (PUNTO 7) -->
         <div class="punctuality-alert mt-16">
           <strong>⏰ Recordatorio importante de puntualidad:</strong>
           <p id="textoPuntualidadFinal">
@@ -239,7 +234,6 @@
           </p>
         </div>
 
-        <!-- BOTONES CÓMO LLEGAR Y WHATSAPP (PUNTO 8) -->
         <div class="location-actions mt-16">
           <a id="btnMapsConfirmacion" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-maps">
             🗺️ Cómo llegar (Google Maps)
@@ -255,7 +249,7 @@
       </div>
     </section>
 
-    <!-- VISTA 5: CONSULTAR MI CITA (PUNTOS 7 Y 8) -->
+    <!-- VISTA 5: CONSULTAR MI CITA -->
     <section id="viewConsulta" class="vista oculto">
       <div class="section-header">
         <h2>Consulta tu Cita</h2>
@@ -271,7 +265,7 @@
       </div>
     </section>
 
-    <!-- VISTA 6: RESEÑAS Y CALIFICACIONES (PUNTO 9) -->
+    <!-- VISTA 6: RESEÑAS Y CALIFICACIONES -->
     <section id="viewResenas" class="vista oculto">
       <div class="section-header">
         <h2>Lo que dicen nuestras clientas</h2>
@@ -279,7 +273,6 @@
       </div>
 
       <div class="two-col-layout">
-        <!-- LISTADO DE RESEÑAS APROBADAS -->
         <div>
           <div class="rating-banner">
             <span id="promedioGeneralNumero" class="big-rating">5.0</span>
@@ -291,7 +284,6 @@
           <div id="listaResenasAprobadas" class="reviews-list mt-16"></div>
         </div>
 
-        <!-- FORMULARIO PARA DEJAR RESEÑA (QUEDA PENDIENTE DE APROBACIÓN) -->
         <div class="step-card">
           <h3>Déjanos tu calificación</h3>
           <p class="step-hint">Tu comentario pasará por una breve revisión antes de publicarse.</p>
@@ -330,9 +322,85 @@
         </div>
       </div>
     </section>
+
+    <!-- VISTA 7: PANEL INTERNO (ADMINISTRADOR Y MANICURISTAS) -->
+    <section id="viewInterno" class="vista oculto">
+      <div class="section-header">
+        <h2>Panel Interno del Salón</h2>
+        <p>Gestión de citas y moderación de reseñas para el equipo.</p>
+      </div>
+
+      <div id="panelLoginPin" class="step-card" style="max-width: 420px; margin: 0 auto;">
+        <h3>Ingresa tu PIN de acceso</h3>
+        <p class="step-hint mt-12">Acceso exclusivo para administración y especialistas.</p>
+        <form class="mt-16" onsubmit="validarPinInterno(event)">
+          <label class="field-label" for="inputPinAcceso">Código PIN</label>
+          <input type="password" id="inputPinAcceso" inputmode="numeric" required placeholder="Ingresa tu PIN" />
+          <p id="errorPinTexto" class="error-inline oculto mt-12">PIN incorrecto. Intenta de nuevo.</p>
+          <button type="submit" class="btn btn-primary btn-block mt-16">Entrar al panel</button>
+        </form>
+      </div>
+
+      <div id="panelContenidoInterno" class="oculto">
+        <div class="step-top-row panel-bar">
+          <div>
+            <span class="pill-tag" id="badgeRolActivo">Rol activo</span>
+            <h3 id="tituloUsuarioInterno">Panel</h3>
+          </div>
+          <button type="button" class="btn btn-secondary" onclick="cerrarSesionInterna()">Salir</button>
+        </div>
+
+        <div class="grid-3 mt-16">
+          <div class="info-card">
+            <h3>📅 Citas registradas</h3>
+            <p id="statTotalCitas">0 citas</p>
+          </div>
+          <div class="info-card">
+            <h3>✅ Confirmadas</h3>
+            <p id="statCitasConfirmadas">0 citas</p>
+          </div>
+          <div class="info-card" id="cardStatResenasPendientes">
+            <h3>⏳ Reseñas pendientes</h3>
+            <p id="statResenasPendientes">0 por revisar</p>
+          </div>
+        </div>
+
+        <div class="step-card mt-20">
+          <div class="step-top-row">
+            <h3>Agenda de Citas</h3>
+            <div class="panel-filters">
+              <input type="date" id="filtroFechaInterno" onchange="renderizarPanelInterno()" />
+              <select id="filtroEstadoInterno" onchange="renderizarPanelInterno()">
+                <option value="todos">Todos los estados</option>
+                <option value="confirmada">Confirmada</option>
+                <option value="completada">Completada</option>
+                <option value="cancelada">Cancelada</option>
+              </select>
+            </div>
+          </div>
+          <div id="listaCitasInternas" class="mt-16"></div>
+        </div>
+
+        <div id="bloqueModeracionResenas" class="step-card mt-20 oculto">
+          <h3>Moderación de Reseñas</h3>
+          <p class="step-hint">Aprueba las reseñas para que se publiquen y sumen a la calificación de cada manicurista.</p>
+          <div id="listaResenasInternas" class="mt-16"></div>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <!-- MODAL DETALLE DE SERVICIO CON GALERÍA (PUNTO 1) -->
+  <!-- PIE DE PÁGINA DISCRETO -->
+  <footer class="footer-discreto">
+    <div class="container footer-inner">
+      <span>© <span id="footerSalonNombre">Aura María Estudio</span></span>
+      <button type="button" class="footer-staff-link" onclick="abrirAccesoInterno()">
+        Acceso equipo
+      </button>
+    </div>
+  </footer>
+
+  <!-- MODAL DETALLE DE SERVICIO CON GALERÍA -->
   <div id="modalServicio" class="modal-backdrop oculto" onclick="cerrarModalSiFondo(event, 'modalServicio')">
     <div class="modal-box">
       <button class="modal-close" onclick="cerrarModal('modalServicio')">✕</button>
@@ -353,7 +421,7 @@
     </div>
   </div>
 
-  <!-- MODAL PERFIL DE MANICURISTA CON CALIFICACIÓN Y TRABAJOS (PUNTO 2) -->
+  <!-- MODAL PERFIL DE MANICURISTA CON CALIFICACIÓN Y TRABAJOS -->
   <div id="modalManicurista" class="modal-backdrop oculto" onclick="cerrarModalSiFondo(event, 'modalManicurista')">
     <div class="modal-box">
       <button class="modal-close" onclick="cerrarModal('modalManicurista')">✕</button>

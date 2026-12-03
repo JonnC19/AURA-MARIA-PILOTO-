@@ -2,7 +2,6 @@
  * APP.JS - Lógica central desacoplada para Piloto (Apps Script / Local) y SaaS (Supabase)
  */
 
-// Imagen SVG de respaldo cuando aún no has colocado la foto en assets/
 const PLACEHOLDER_IMG =
   "data:image/svg+xml;utf8," +
   encodeURIComponent(
@@ -13,7 +12,6 @@ const PLACEHOLDER_IMG =
     </svg>`
   );
 
-// Estado global de la aplicación
 const estadoApp = {
   servicios: [],
   manicuristas: [],
@@ -22,7 +20,7 @@ const estadoApp = {
   categoriaActiva: "Todas",
   reserva: {
     servicioId: null,
-    manicuristaId: null, // "cualquiera" o id específico
+    manicuristaId: null,
     fecha: null,
     hora: null
   },
@@ -30,7 +28,8 @@ const estadoApp = {
     anio: new Date().getFullYear(),
     mes: new Date().getMonth()
   },
-  estrellasSeleccionadas: 5
+  estrellasSeleccionadas: 5,
+  sesionInterna: null
 };
 
 // =========================================================================
@@ -129,6 +128,7 @@ function obtenerCalificacionManicurista(manicuristaId) {
 function aplicarTextosYEnlacesSalon() {
   document.getElementById("salonNombreHeader").textContent = SALON_CONFIG.nombre;
   document.getElementById("salonSloganHeader").textContent = SALON_CONFIG.slogan;
+  document.getElementById("footerSalonNombre").textContent = SALON_CONFIG.nombre;
   document.getElementById("heroTitulo").textContent = SALON_CONFIG.hero_titulo;
   document.getElementById("heroBienvenida").textContent = SALON_CONFIG.mensaje_bienvenida;
   document.getElementById("salonDireccionText").textContent = SALON_CONFIG.direccion;
@@ -154,7 +154,8 @@ function navegarA(vista) {
     equipo: "viewEquipo",
     agenda: "viewAgenda",
     consulta: "viewConsulta",
-    resenas: "viewResenas"
+    resenas: "viewResenas",
+    interno: "viewInterno"
   };
 
   Object.values(secciones).forEach((id) => {
@@ -173,7 +174,7 @@ function navegarA(vista) {
 }
 
 // =========================================================================
-// PUNTOS 1 Y 3: SERVICIOS Y MODAL CON GALERÍA BAJO DEMANDA
+// SERVICIOS Y MODAL CON GALERÍA BAJO DEMANDA
 // =========================================================================
 function renderizarCatalogoServicios() {
   const categorias = ["Todas", ...new Set(estadoApp.servicios.map((s) => s.categoria))];
@@ -251,7 +252,7 @@ function abrirModalServicio(servicioId) {
 }
 
 // =========================================================================
-// PUNTO 2: EQUIPO DE MANICURISTAS Y MODAL CON PERFIL, CALIFICACIÓN Y TRABAJOS
+// EQUIPO DE MANICURISTAS Y MODAL CON PERFIL, CALIFICACIÓN Y TRABAJOS
 // =========================================================================
 function renderizarEquipo() {
   const grid = document.getElementById("listaEquipoGrid");
@@ -320,7 +321,7 @@ function cerrarModalSiFondo(event, id) {
 }
 
 // =========================================================================
-// PUNTOS 5 Y 6: AGENDA SECUENCIAL EN 3 PASOS + CALENDARIO COMPLETO
+// AGENDA SECUENCIAL EN 3 PASOS + CALENDARIO COMPLETO
 // =========================================================================
 function renderizarSelectoresPaso1() {
   const contServicios = document.getElementById("agendaServiciosSelector");
@@ -444,7 +445,7 @@ function renderizarCalendarioMensual() {
   ];
   document.getElementById("calMesTitulo").textContent = `${nombresMeses[mes]} ${anio}`;
 
-  const primerDiaSemana = new Date(anio, mes, 1).getDay(); // 0=Dom ... 6=Sab
+  const primerDiaSemana = new Date(anio, mes, 1).getDay();
   const offsetLunes = primerDiaSemana === 0 ? 6 : primerDiaSemana - 1;
   const diasEnMes = new Date(anio, mes + 1, 0).getDate();
 
@@ -587,7 +588,6 @@ async function confirmarReserva(event) {
 
   const servicio = estadoApp.servicios.find((s) => s.servicio_id === estadoApp.reserva.servicioId);
 
-  // Si eligió "cualquiera", asignamos la primera manicurista libre en esa fecha y hora
   let manicuristaAsignadaId = estadoApp.reserva.manicuristaId;
   if (manicuristaAsignadaId === "cualquiera") {
     const libre = estadoApp.manicuristas.find(
@@ -649,7 +649,7 @@ function reiniciarAgenda() {
 }
 
 // =========================================================================
-// VISTA CONSULTA DE CITA (PUNTOS 7 Y 8)
+// VISTA CONSULTA DE CITA
 // =========================================================================
 function buscarCitasCliente(event) {
   event.preventDefault();
@@ -688,7 +688,7 @@ function buscarCitasCliente(event) {
 }
 
 // =========================================================================
-// PUNTO 9: RESEÑAS Y CALIFICACIONES CON MODERACIÓN PREVIA
+// RESEÑAS Y CALIFICACIONES CON MODERACIÓN PREVIA
 // =========================================================================
 function renderizarResenas() {
   const selectMani = document.getElementById("resenaManicurista");
@@ -759,7 +759,7 @@ async function enviarNuevaResena(event) {
     autor,
     estrellas: estadoApp.estrellasSeleccionadas,
     comentario,
-    estado: "pendiente", // Queda pendiente de revisión/aprobación antes de mostrarse
+    estado: "pendiente",
     fecha: formatearFechaISO(new Date())
   };
 
@@ -767,4 +767,203 @@ async function enviarNuevaResena(event) {
   document.getElementById("formResena").reset();
   seleccionarEstrellas(5);
   document.getElementById("mensajeResenaEnviada").classList.remove("oculto");
+}
+
+// =========================================================================
+// PANEL INTERNO CON PIN (ADMINISTRADOR Y MANICURISTAS)
+// =========================================================================
+function abrirAccesoInterno() {
+  navegarA("interno");
+  if (estadoApp.sesionInterna) {
+    mostrarPanelAutenticado();
+  } else {
+    document.getElementById("panelLoginPin").classList.remove("oculto");
+    document.getElementById("panelContenidoInterno").classList.add("oculto");
+    document.getElementById("inputPinAcceso").value = "";
+    document.getElementById("errorPinTexto").classList.add("oculto");
+  }
+}
+
+function validarPinInterno(event) {
+  event.preventDefault();
+  const pinIngresado = document.getElementById("inputPinAcceso").value.trim();
+  const errorEl = document.getElementById("errorPinTexto");
+
+  if (pinIngresado === String(SALON_CONFIG.pin_admin)) {
+    estadoApp.sesionInterna = {
+      rol: "admin",
+      nombre: "Administración",
+      manicuristaId: null
+    };
+    errorEl.classList.add("oculto");
+    mostrarPanelAutenticado();
+    return;
+  }
+
+  const maniEncontrada = estadoApp.manicuristas.find(
+    (m) => m.pin && String(m.pin) === pinIngresado
+  );
+
+  if (maniEncontrada) {
+    estadoApp.sesionInterna = {
+      rol: "manicurista",
+      nombre: maniEncontrada.nombre,
+      manicuristaId: maniEncontrada.manicurista_id
+    };
+    errorEl.classList.add("oculto");
+    mostrarPanelAutenticado();
+    return;
+  }
+
+  errorEl.classList.remove("oculto");
+}
+
+function mostrarPanelAutenticado() {
+  const sesion = estadoApp.sesionInterna;
+  if (!sesion) return;
+
+  document.getElementById("panelLoginPin").classList.add("oculto");
+  document.getElementById("panelContenidoInterno").classList.remove("oculto");
+
+  const esAdmin = sesion.rol === "admin";
+  document.getElementById("badgeRolActivo").textContent = esAdmin ? "Administrador" : "Especialista";
+  document.getElementById("tituloUsuarioInterno").textContent = sesion.nombre;
+  document.getElementById("bloqueModeracionResenas").classList.toggle("oculto", !esAdmin);
+  document.getElementById("cardStatResenasPendientes").classList.toggle("oculto", !esAdmin);
+
+  renderizarPanelInterno();
+}
+
+function cerrarSesionInterna() {
+  estadoApp.sesionInterna = null;
+  document.getElementById("panelContenidoInterno").classList.add("oculto");
+  document.getElementById("panelLoginPin").classList.remove("oculto");
+  document.getElementById("inputPinAcceso").value = "";
+}
+
+function renderizarPanelInterno() {
+  const sesion = estadoApp.sesionInterna;
+  if (!sesion) return;
+
+  const esAdmin = sesion.rol === "admin";
+  const fechaFiltro = document.getElementById("filtroFechaInterno").value;
+  const estadoFiltro = document.getElementById("filtroEstadoInterno").value;
+
+  let citasVisibles = estadoApp.citas.slice();
+  if (!esAdmin && sesion.manicuristaId) {
+    citasVisibles = citasVisibles.filter((c) => c.manicurista_id === sesion.manicuristaId);
+  }
+
+  document.getElementById("statTotalCitas").textContent = `${citasVisibles.length} cita(s)`;
+  const confirmadasCount = citasVisibles.filter((c) => c.estado === "confirmada").length;
+  document.getElementById("statCitasConfirmadas").textContent = `${confirmadasCount} confirmada(s)`;
+
+  if (fechaFiltro) {
+    citasVisibles = citasVisibles.filter((c) => c.fecha === fechaFiltro);
+  }
+  if (estadoFiltro !== "todos") {
+    citasVisibles = citasVisibles.filter((c) => c.estado === estadoFiltro);
+  }
+
+  const listaCitasEl = document.getElementById("listaCitasInternas");
+  if (citasVisibles.length === 0) {
+    listaCitasEl.innerHTML = `<p class="small-note">No hay citas que coincidan con el filtro seleccionado.</p>`;
+  } else {
+    listaCitasEl.innerHTML = citasVisibles
+      .slice()
+      .reverse()
+      .map(
+        (c) => `
+        <div class="admin-row-card">
+          <div>
+            <strong>${c.fecha} · ${c.hora_inicio}</strong> — ${c.servicio_nombre}
+            <div class="small-note">
+              Clienta: <strong>${c.cliente_nombre}</strong> (${c.cliente_whatsapp}) · Especialista: ${c.manicurista_nombre}
+            </div>
+            ${c.nota ? `<div class="small-note">Nota: "${c.nota}"</div>` : ""}
+          </div>
+          <div class="action-mini-group">
+            <span class="status-badge status-${c.estado}">${c.estado}</span>
+            ${c.estado !== "completada" ? `<button type="button" class="btn-mini approve" onclick="cambiarEstadoCitaInterno('${c.cita_id}', 'completada')">Completar</button>` : ""}
+            ${c.estado !== "cancelada" ? `<button type="button" class="btn-mini reject" onclick="cambiarEstadoCitaInterno('${c.cita_id}', 'cancelada')">Cancelar</button>` : ""}
+          </div>
+        </div>
+      `
+      )
+      .join("");
+  }
+
+  if (esAdmin) {
+    const pendientes = estadoApp.resenas.filter((r) => r.estado === "pendiente");
+    document.getElementById("statResenasPendientes").textContent = `${pendientes.length} por revisar`;
+
+    const listaResenasEl = document.getElementById("listaResenasInternas");
+    if (estadoApp.resenas.length === 0) {
+      listaResenasEl.innerHTML = `<p class="small-note">Aún no hay reseñas registradas.</p>`;
+    } else {
+      listaResenasEl.innerHTML = estadoApp.resenas
+        .slice()
+        .reverse()
+        .map((r) => {
+          const mani = estadoApp.manicuristas.find((m) => m.manicurista_id === r.manicurista_id);
+          return `
+            <div class="admin-row-card">
+              <div>
+                <strong>${r.autor}</strong> <span class="stars-display">${"★".repeat(r.estrellas)}</span>
+                <span class="status-badge status-${r.estado}">${r.estado}</span>
+                <div class="small-note">${r.fecha}${mani ? ` · Especialista: ${mani.nombre}` : ""}</div>
+                <p class="mt-12">${r.comentario}</p>
+              </div>
+              <div class="action-mini-group">
+                ${r.estado !== "aprobada" ? `<button type="button" class="btn-mini approve" onclick="cambiarEstadoResenaInterno('${r.resena_id}', 'aprobada')">Aprobar</button>` : ""}
+                ${r.estado !== "rechazada" ? `<button type="button" class="btn-mini reject" onclick="cambiarEstadoResenaInterno('${r.resena_id}', 'rechazada')">Rechazar</button>` : ""}
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+    }
+  }
+}
+
+async function cambiarEstadoCitaInterno(citaId, nuevoEstado) {
+  const cita = estadoApp.citas.find((c) => c.cita_id === citaId);
+  if (!cita) return;
+  cita.estado = nuevoEstado;
+  localStorage.setItem("pilot_citas", JSON.stringify(estadoApp.citas));
+
+  if (SALON_CONFIG.apps_script_url) {
+    try {
+      await fetch(SALON_CONFIG.apps_script_url, {
+        method: "POST",
+        body: JSON.stringify({ action: "actualizarEstadoCita", payload: { cita_id: citaId, estado: nuevoEstado } })
+      });
+    } catch (err) {
+      console.warn("Cambio de cita guardado localmente:", err);
+    }
+  }
+  renderizarPanelInterno();
+}
+
+async function cambiarEstadoResenaInterno(resenaId, nuevoEstado) {
+  const resena = estadoApp.resenas.find((r) => r.resena_id === resenaId);
+  if (!resena) return;
+  resena.estado = nuevoEstado;
+  localStorage.setItem("pilot_resenas", JSON.stringify(estadoApp.resenas));
+
+  if (SALON_CONFIG.apps_script_url) {
+    try {
+      await fetch(SALON_CONFIG.apps_script_url, {
+        method: "POST",
+        body: JSON.stringify({ action: "actualizarEstadoResena", payload: { resena_id: resenaId, estado: nuevoEstado } })
+      });
+    } catch (err) {
+      console.warn("Cambio de reseña guardado localmente:", err);
+    }
+  }
+
+  renderizarResenas();
+  renderizarEquipo();
+  renderizarSelectoresPaso1();
+  renderizarPanelInterno();
 }

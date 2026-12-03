@@ -16,7 +16,10 @@ const SALON_CONFIG = {
   maps_url: "https://maps.google.com/?q=Arauca,+Colombia",
   whatsapp: "573000000000",
 
-  // Pega aquí tu URL de Apps Script cuando la conectes (si queda vacía, funciona en modo demo local)
+  // PIN de acceso interno para pruebas del piloto (se reemplazará por auth real en la nube)
+  pin_admin: "1234",
+
+  // Pega aquí tu URL de Apps Script cuando la conectes (si queda vacía, funciona en modo local)
   apps_script_url: "",
 
   // Días cerrados por semana (0 = Domingo, 1 = Lunes ... 6 = Sábado)
@@ -28,7 +31,7 @@ const SALON_CONFIG = {
     tarde: ["14:00", "15:30", "17:00"]
   },
 
-  // PUNTOS 1 Y 3: Catálogo de servicios con fotos bajo demanda
+  // Catálogo de servicios con fotos bajo demanda
   servicios: [
     {
       servicio_id: "srv-semi",
@@ -123,10 +126,11 @@ const SALON_CONFIG = {
     }
   ],
 
-  // PUNTO 2: Equipo de manicuristas con bio y trabajos
+  // Equipo de manicuristas con bio, trabajos y PIN individual para pruebas
   manicuristas: [
     {
       manicurista_id: "mani-1",
+      pin: "1111",
       salon_id: "aura-maria",
       nombre: "Valentina Gómez",
       especialidad: "Acrílicas y Diseño Mano Alzada",
@@ -141,6 +145,7 @@ const SALON_CONFIG = {
     },
     {
       manicurista_id: "mani-2",
+      pin: "2222",
       salon_id: "aura-maria",
       nombre: "Camila Torres",
       especialidad: "Semipermanente, Soft Gel y Kapping",
@@ -155,6 +160,7 @@ const SALON_CONFIG = {
     },
     {
       manicurista_id: "mani-3",
+      pin: "3333",
       salon_id: "aura-maria",
       nombre: "Sofía Herrera",
       especialidad: "Pedicure Spa y Esmaltado Clásico",
@@ -168,7 +174,7 @@ const SALON_CONFIG = {
     }
   ],
 
-  // PUNTO 9: Reseñas iniciales aprobadas (las nuevas entran como "pendiente")
+  // Reseñas iniciales aprobadas (las nuevas entran como "pendiente")
   resenas_iniciales: [
     {
       resena_id: "rev-1",
